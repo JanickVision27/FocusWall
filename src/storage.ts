@@ -1,10 +1,10 @@
 import type { Preferences, SceneId, SessionRecord } from './types';
-export const defaults: Preferences = { quickMinutes:5, defaultScene:'linen', focusMinutes:25, sound:'Silence', volume:22, breathing:true, inhale:4, exhale:6, supportMessages:true, customMessages:[], messageInterval:18, showTimer:true, completionSound:false, reducedMotion:false, historyEnabled:true, timerPosition:'top' };
+export const defaults: Preferences = { quickMinutes:5, defaultScene:'plaster', focusMinutes:25, sound:'Silence', volume:22, breathing:true, inhale:4, exhale:6, supportMessages:true, customMessages:[], messageInterval:18, showTimer:true, completionSound:false, reducedMotion:false, historyEnabled:true, timerPosition:'top' };
 export function readLocal<T>(key:string,fallback:T):T{try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw) as T:fallback}catch{return fallback}}
 export function writeLocal<T>(key:string,value:T){try{localStorage.setItem(key,JSON.stringify(value))}catch{/* Storage may be unavailable or full. */}}
 export function readPreferences(){
  const saved=readLocal<Partial<Preferences>>('fw-v2-preferences',{});
- const legacyScene=readLocal<string>('fw-scene','linen');
+ const legacyScene=readLocal<string>('fw-scene',defaults.defaultScene);
  const legacyDuration=readLocal<number>('fw-duration',25);
  return {...defaults,defaultScene:(saved.defaultScene??(legacyScene as SceneId)),focusMinutes:saved.focusMinutes??legacyDuration,showTimer:saved.showTimer??readLocal('fw-show-timer',true),timerPosition:saved.timerPosition??readLocal('fw-timer-position','top'),sound:saved.sound??readLocal('fw-sound','Silence'),volume:saved.volume??readLocal('fw-volume',22),...saved};
 }

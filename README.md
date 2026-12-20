@@ -13,7 +13,7 @@
 
 ## Wallpapers and sound
 
-The ten views include one locally bundled photograph of a plaster wall and nine CSS scenes: Plain ivory, Warm linen, Soft plaster, Still stone, Blue hour, Forest hush, Open water, Rain on glass and Faraway peaks. They are not videos; live video wallpapers are postponed.
+The views include one locally bundled photograph of a plaster wall, nine CSS scenes (Plain ivory, Warm linen, Still stone, Blue hour, Forest hush, Open water, Rain on glass and Faraway peaks, plus a static Soft plaster fallback), and a looping local video that replaces Soft plaster. The video is bundled from `last_of_us.mp4`, plays muted, and is used in the scene picker, preview and full-screen session.
 
 Built-in sound is generated locally with Web Audio and labeled as synthesized: silence, gentle rain, soft ocean-like ambience, brown noise, pink noise and gentle wind-like ambience. It is not recorded field audio. Wall Challenge and Impulse Control can also play a user-selected local audio file through the browser. Files are never uploaded or stored; select the file again after reloading the page. Unsupported format/playback errors are shown in the interface. Audio begins only after user interaction and stops when a session ends.
 
