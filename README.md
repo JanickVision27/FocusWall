@@ -1,39 +1,46 @@
 # FocusWall
 
-**Pause. Breathe. Focus.** A private, calm reset and focus space built with React, TypeScript and Vite. It is a personal support tool, not medical treatment or a substitute for professional care.
+**Pause. Breathe. Focus.** A private, local-first focus and reset app built with React, TypeScript and Vite. It is a personal reflection tool—not medical treatment or a promise that difficult feelings will disappear.
 
-## Modes and features
+## Experiences
 
-- **Quick Reset:** opens a simple setup with 1/3/5/10/15/20-minute and custom durations plus the wallpaper grid; defaults to 5 minutes, Warm linen, and silence. Follows five proportional Pause, Breathe, Observe, Redirect and Return stages with rotating, non-judgmental support messages.
-- **Deep Focus:** 15/25/30/45/60-minute and custom duration choices, task label, pause/resume/reset/end, timer placement and visibility, fullscreen, keyboard shortcuts, and tab-resilient timestamp countdown.
-- **Breathe & Relax:** no-task breathing sessions with configurable inhale/exhale pacing, synchronized visual guidance, optional support messages, wall, time and sound.
-- **Workplace:** a neutral, silent-by-default 1/3/5-minute reset, plain wall and optional breathing.
-- **Nine CSS scenes:** plain ivory, warm linen, soft plaster, still stone, blue hour, forest, ocean, rain, and mountain. Static CSS only; video wallpapers are intentionally postponed.
-- **Ambient sound:** silence, synthesized gentle rain/ocean-like texture, brown/pink noise, and wind-like noise. Web Audio starts after session interaction, supports volume/mute/play/pause, pause with the session, fades in/out, and is stopped on exit. These are synthetic sounds, not field recordings.
-- **Session history:** focus and reset time are separate; records include date, planned/actual duration, result, scene and optional task. History can be filtered, deleted, cleared, or disabled. Previous FocusWall history is migrated locally where possible.
-- **Preferences:** durations, wallpaper, audio, volume, breath pacing, message support/custom messages, timer, reduced motion, completion chime, and optional history. Preferences stay in browser LocalStorage.
-- Warm ivory and sage visual system, keyboard operation, responsive layouts, reduced motion, and local-only privacy.
+- **Wall Challenge:** its own setup and scene-only full-screen session. Choose one of nine CSS wall/nature scenes, a 1–60 minute preset or validated custom duration, silence/synthesized ambience/personal audio, volume and preview. Session controls include pause, resume, reset, end, mute, timer visibility and fullscreen. The wall session shows no prompts, stages or breathing guidance.
+- **Impulse Control:** a separate guided setup and session with 1/3/5/10-minute presets and custom duration, wallpaper and optional sound. An optional 0–10 check-in is not saved. During the session, the Pause/Breathe/Observe/Redirect/Return protocol scales with duration, the breathing circle and text guidance follow the configurable breathing cycle, and supportive messages rotate. Breathing and messages can be disabled independently. An optional end check-in is not saved or scored.
+- **Deep Focus**, **Breathe & Relax**, and discreet **Workplace** sessions remain available.
+- Timestamp-based countdown, pause/resume/reset, accessible exit, fullscreen, timer visibility and keyboard controls.
+- Local-only history with separate focus/reset totals and distinct Wall Challenge / Impulse Control / Deep Focus session types.
+- Warm ivory/sage design, responsive layout, reduced-motion support and optional saved preferences.
+
+## Wallpapers and sound
+
+The nine views are CSS scenes: Plain ivory, Warm linen, Soft plaster, Still stone, Blue hour, Forest hush, Open water, Rain on glass and Faraway peaks. They are not videos; live video wallpapers are postponed.
+
+Built-in sound is generated locally with Web Audio and labeled as synthesized: silence, gentle rain, soft ocean-like ambience, brown noise, pink noise and gentle wind-like ambience. It is not recorded field audio. Wall Challenge and Impulse Control can also play a user-selected local audio file through the browser. Files are never uploaded or stored; select the file again after reloading the page. Unsupported format/playback errors are shown in the interface. Audio begins only after user interaction and stops when a session ends.
+
+## Privacy
+
+No login, backend, analytics, advertising or remote media requests. Preferences and optional history stay in LocalStorage. Urge check-in ratings are transient in-memory state and are never written to session history. Disabling history stops collection; use Settings → Clear all local app data to remove FocusWall LocalStorage values.
 
 ## Project structure
 
 ```text
 src/
-├── App.tsx                 # homepage, session flows, settings and history
-├── audio.ts                # Web Audio ambience with fade and lifecycle
-├── data/messages.ts        # supportive message categories
-├── protocol.ts             # reset protocols and proportional stage timing
-├── storage.ts              # safe defaults, local persistence and legacy migration
-├── types.ts                # settings, modes, stages and history types
-├── utils.ts                # existing reusable timer/stat calculations
-├── utils.test.ts           # timer and session calculations
-├── v2.test.ts              # stage timing, message library and storage tests
-├── main.tsx
-└── styles.css
+├── App.tsx                 # experience setup, sessions, settings and history
+├── audio.ts                # synthesized Web Audio ambience
+├── breathing.ts            # breathing phase timing
+├── data/
+│   ├── messages.ts         # stage-specific supportive messages
+│   └── messageEngine.ts    # non-repeating message selection
+├── duration.ts             # safe minute-to-second conversion
+├── protocol.ts             # proportional Impulse Control stages
+├── storage.ts              # safe preferences and history migration
+├── types.ts                # settings, sessions, stages and records
+├── utils.ts                # timer and session calculations
+├── utils.test.ts
+└── v2.test.ts
 ```
 
-React 18, TypeScript, Vite, CSS, LocalStorage, Web Audio API and Fullscreen API. No backend, account, tracking, advertising, AI calls, paid services, or external media requests are needed.
-
-## Run and test
+## Run and verify
 
 Requirements: Node.js 18+ and npm.
 
@@ -45,19 +52,11 @@ npm run build
 npm run preview
 ```
 
-Static deployment: run `npm run build`, then publish `dist/` to Vercel, Netlify, Cloudflare Pages, or another static host. No deployment is performed by this project.
+Production output is the static `dist/` directory. It can be deployed to a static host such as Vercel, Netlify, or Cloudflare Pages. No deployment is performed by this project.
 
-## Keyboard shortcuts
+## Keyboard controls
 
-- `Space`: pause/resume (when not editing a field or activating a button)
+- `Space`: pause/resume (except while editing a field or activating a button)
 - `F`: toggle fullscreen
 - `M`: mute/unmute
-- `Escape`: exit fullscreen; otherwise reveal session controls
-
-## Privacy and media
-
-No data leaves the browser. Disable session history or use Settings → Clear all local app data to remove stored FocusWall preferences/history. The nine wallpaper scenes are CSS-rendered. All ambient audio is synthesized locally with Web Audio. There are no video files or remote media requests. Future real nature recordings/videos should be properly licensed, hosted locally, and credited in `MEDIA_CREDITS.md` before use.
-
-## Future work
-
-Local licensed nature video/audio, more accessible breathing customization, optional export/import, richer but non-pressuring summaries, and offline/PWA support may be considered later. Live video wallpapers are intentionally excluded from this release.
+- `Escape`: exit fullscreen, or reveal session controls

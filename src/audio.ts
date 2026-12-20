@@ -1,4 +1,10 @@
 import type { Sound } from './types';
+export const MAX_LOCAL_AUDIO_BYTES=100*1024*1024;
+export function validateLocalAudioFile(file:Pick<File,'type'|'size'>):string|null{
+ if(!file.type.startsWith('audio/'))return 'Choose a valid audio file.';
+ if(file.size>MAX_LOCAL_AUDIO_BYTES)return 'Choose an audio file smaller than 100 MB.';
+ return null;
+}
 export class AmbientAudio {
  private context:AudioContext; private source:AudioBufferSourceNode; private gain:GainNode; private lfo?:OscillatorNode;
  constructor(sound:Sound,volume:number){
