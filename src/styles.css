@@ -15,3 +15,5 @@
 .breath-orb.paused-breath{animation-play-state:paused}
 
 .support-message{max-width:min(480px,84vw);min-height:3em;line-height:1.5;display:flex;align-items:center;justify-content:center;text-wrap:balance;padding:0 8px;overflow-wrap:anywhere}.quick-preset-row{flex-wrap:wrap}.scene-tile:focus-visible{outline:2px solid #819983;outline-offset:3px;border-radius:8px}
+
+.settings-advanced{border-top:1px solid #e9e7df;margin-top:12px;padding-top:12px}.settings-advanced summary{cursor:pointer;list-style:none;font-size:10px;color:#627666;padding:5px 0;display:flex;align-items:center;justify-content:space-between}.settings-advanced summary:after{content:"+";font-size:15px;color:#8a978a}.settings-advanced[open] summary:after{content:"−"}.advanced-settings-body{padding-top:4px}.prework-start{margin:18px 0 30px}

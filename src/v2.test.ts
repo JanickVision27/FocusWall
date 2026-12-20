@@ -2,8 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { messages } from './data/messages';
 import { pickMessage } from './data/messageEngine';
 import { stageAt } from './protocol';
+import { minutesToSeconds } from './duration';
 import { defaults, readLocal, readPreferences, writeLocal } from './storage';
 
+describe('session duration selection',()=>{
+ it('converts selected minutes accurately, including one and twenty minutes',()=>{
+  expect(minutesToSeconds(1)).toBe(60);expect(minutesToSeconds(20)).toBe(1200);expect(minutesToSeconds(60)).toBe(3600);
+ });
+ it('safely clamps invalid and out-of-range values',()=>{
+  expect(minutesToSeconds(0)).toBe(60);expect(minutesToSeconds(999)).toBe(10800);expect(minutesToSeconds(Number.NaN)).toBe(60);
+ });
+});
 describe('reset protocol',()=>{
  it('moves through pause, breath, observe, redirect and return',()=>{
   expect([0,30,120,210,270].map(s=>stageAt('quick',s,300).stage)).toEqual(['Pause','Breathe','Observe','Redirect','Return']);
