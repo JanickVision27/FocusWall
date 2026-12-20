@@ -4,8 +4,8 @@
 
 ## Experiences
 
-- **Wall Challenge:** its own setup and scene-only full-screen session. Choose one of nine CSS wall/nature scenes, a 1–60 minute preset or validated custom duration, silence/synthesized ambience/personal audio, volume and preview. Session controls include pause, resume, reset, end, mute, timer visibility and fullscreen. The wall session shows no prompts, stages or breathing guidance.
-- **Impulse Control:** a separate guided setup and session with 1/3/5/10-minute presets and custom duration, wallpaper and optional sound. An optional 0–10 check-in is not saved. During the session, the Pause/Breathe/Observe/Redirect/Return protocol scales with duration, the breathing circle and text guidance follow the configurable breathing cycle, and supportive messages rotate. Breathing and messages can be disabled independently. An optional end check-in is not saved or scored.
+- **Wall Challenge:** its own setup and scene-only full-screen session. Choose from nine CSS wall/nature scenes and one locally bundled real plaster-wall photo, a 1–60 minute preset or validated custom duration, silence/synthesized ambience/personal audio, volume and preview. Session controls include pause, resume, reset, end, mute, timer visibility and fullscreen. The wall session shows no prompts, stages or breathing guidance.
+- **Impulse Control:** a separate guided setup and session with 1/3/5/10-minute presets and custom duration, wallpaper and optional sound. An optional 0–10 check-in is not saved. During the session, the Pause/Breathe/Observe/Redirect/Return protocol scales with duration, the breathing circle and text guidance follow the configurable breathing cycle, and motivational quotes appear one at a time. Breathing and messages can be disabled independently. An optional end check-in is not saved or scored.
 - **Deep Focus**, **Breathe & Relax**, and discreet **Workplace** sessions remain available.
 - Timestamp-based countdown, pause/resume/reset, accessible exit, fullscreen, timer visibility and keyboard controls.
 - Local-only history with separate focus/reset totals and distinct Wall Challenge / Impulse Control / Deep Focus session types.
@@ -13,13 +13,13 @@
 
 ## Wallpapers and sound
 
-The nine views are CSS scenes: Plain ivory, Warm linen, Soft plaster, Still stone, Blue hour, Forest hush, Open water, Rain on glass and Faraway peaks. They are not videos; live video wallpapers are postponed.
+The ten views include one locally bundled photograph of a plaster wall and nine CSS scenes: Plain ivory, Warm linen, Soft plaster, Still stone, Blue hour, Forest hush, Open water, Rain on glass and Faraway peaks. They are not videos; live video wallpapers are postponed.
 
 Built-in sound is generated locally with Web Audio and labeled as synthesized: silence, gentle rain, soft ocean-like ambience, brown noise, pink noise and gentle wind-like ambience. It is not recorded field audio. Wall Challenge and Impulse Control can also play a user-selected local audio file through the browser. Files are never uploaded or stored; select the file again after reloading the page. Unsupported format/playback errors are shown in the interface. Audio begins only after user interaction and stops when a session ends.
 
 ## Privacy
 
-No login, backend, analytics, advertising or remote media requests. Preferences and optional history stay in LocalStorage. Urge check-in ratings are transient in-memory state and are never written to session history. Disabling history stops collection; use Settings → Clear all local app data to remove FocusWall LocalStorage values.
+No login, backend, analytics, advertising or remote media requests. The wall photo is bundled with the app and served locally. Preferences and optional history stay in LocalStorage. Urge check-in ratings are transient in-memory state and are never written to session history. Disabling history stops collection; use Settings → Clear all local app data to remove FocusWall LocalStorage values.
 
 ## Project structure
 
@@ -30,7 +30,8 @@ src/
 ├── breathing.ts            # breathing phase timing
 ├── data/
 │   ├── messages.ts         # stage-specific supportive messages
-│   └── messageEngine.ts    # non-repeating message selection
+│   ├── messageEngine.ts    # non-repeating message selection
+│   └── impulseQuotes.ts    # rotating Impulse Control quotes
 ├── duration.ts             # safe minute-to-second conversion
 ├── protocol.ts             # proportional Impulse Control stages
 ├── storage.ts              # safe preferences and history migration

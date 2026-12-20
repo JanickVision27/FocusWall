@@ -1,4 +1,4 @@
-export type SceneId = 'plain'|'linen'|'plaster'|'stone'|'dusk'|'forest'|'ocean'|'rain'|'mountain';
+export type SceneId = 'plain'|'linen'|'plaster'|'stone'|'dusk'|'forest'|'ocean'|'rain'|'mountain'|'wall-photo';
 export type SessionKind = 'wall'|'impulse'|'quick'|'focus'|'breathe'|'workplace';
 export type Stage = 'Pause'|'Breathe'|'Observe'|'Redirect'|'Return'|'Complete';
 export type Sound = 'Silence'|'Gentle rain'|'Soft ocean'|'Brown noise'|'Pink noise'|'Gentle wind';
