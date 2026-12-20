@@ -5,9 +5,8 @@
 ## Modes and features
 
 - **Quick Reset:** opens a simple setup with 1/3/5/10/15/20-minute and custom durations plus the wallpaper grid; defaults to 5 minutes, Warm linen, and silence. Follows five proportional Pause, Breathe, Observe, Redirect and Return stages with rotating, non-judgmental support messages.
-- **Pre-Work Reset:** choose a 1–20-minute or custom reset, view, optional task, and follow-up focus duration before beginning. Focus starts only when requested.
 - **Deep Focus:** 15/25/30/45/60-minute and custom duration choices, task label, pause/resume/reset/end, timer placement and visibility, fullscreen, keyboard shortcuts, and tab-resilient timestamp countdown.
-- **Breathe & Relax:** no-task breathing sessions with configurable inhale/exhale pacing, optional support messages, wall, time and sound.
+- **Breathe & Relax:** no-task breathing sessions with configurable inhale/exhale pacing, synchronized visual guidance, optional support messages, wall, time and sound.
 - **Workplace:** a neutral, silent-by-default 1/3/5-minute reset, plain wall and optional breathing.
 - **Nine CSS scenes:** plain ivory, warm linen, soft plaster, still stone, blue hour, forest, ocean, rain, and mountain. Static CSS only; video wallpapers are intentionally postponed.
 - **Ambient sound:** silence, synthesized gentle rain/ocean-like texture, brown/pink noise, and wind-like noise. Web Audio starts after session interaction, supports volume/mute/play/pause, pause with the session, fades in/out, and is stopped on exit. These are synthetic sounds, not field recordings.

@@ -3,6 +3,7 @@ import { messages } from './data/messages';
 import { pickMessage } from './data/messageEngine';
 import { stageAt } from './protocol';
 import { minutesToSeconds } from './duration';
+import { breathPhaseAt } from './breathing';
 import { defaults, readLocal, readPreferences, writeLocal } from './storage';
 
 describe('session duration selection',()=>{
@@ -26,6 +27,16 @@ describe('reset protocol',()=>{
  });
  it('provides a large non-empty library of supportive copy',()=>{
   const all=Object.values(messages).flat();expect(all.length).toBeGreaterThanOrEqual(60);expect(new Set(all).size).toBe(all.length);
+ });
+});
+describe('breathing phase',()=>{
+ it('keeps inhale and exhale labels aligned to the configured cycle',()=>{
+  expect(breathPhaseAt(3999,4,6)).toMatchObject({inhaling:true,secondsRemaining:1});
+  expect(breathPhaseAt(4000,4,6)).toMatchObject({inhaling:false,secondsRemaining:6});
+  expect(breathPhaseAt(10000,4,6)).toMatchObject({inhaling:true,secondsRemaining:4});
+ });
+ it('uses custom inhale and exhale proportions for the animation phase',()=>{
+  expect(breathPhaseAt(5000,3,7)).toMatchObject({cycleSeconds:10,inhaleSeconds:3,phaseSeconds:5,inhaling:false,secondsRemaining:5});
  });
 });
 describe('safe local storage',()=>{

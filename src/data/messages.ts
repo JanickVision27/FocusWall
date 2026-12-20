@@ -9,4 +9,4 @@ export const messages: Record<string, string[]> = {
   return: ["Take the next step slowly.","Progress is built through practice.","You can start with something small.","You do not need instant stimulation to have a meaningful moment.","You gave yourself time to pause.","Begin with one manageable thing.","Your next step can be simple.","You can return to what matters, gently."],
   completed: ["You made room for a pause.","Thank yourself for taking this moment.","There is no score to earn here.","You can carry this steadiness into what comes next.","A small reset is still worthwhile.","You can choose what feels helpful now.","You showed up for yourself in this moment.","Let the rest of the day begin from here."]
 };
-export const stageMessages: Record<Stage, string> = { Pause:'acknowledge', Breathe:'regulate', Observe:'patience', Redirect:'agency', Return:'return', Prepare:'concentrate', Settle:'compassion', Complete:'completed' };
+export const stageMessages: Record<Stage, string> = { Pause:'acknowledge', Breathe:'regulate', Observe:'patience', Redirect:'agency', Return:'return', Complete:'completed' };
