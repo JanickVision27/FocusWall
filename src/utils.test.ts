@@ -1,0 +1,4 @@
+import { describe, expect, it } from 'vitest';
+import { secondsRemaining, sessionTotals } from './utils';
+describe('timestamp timer', () => { it('tracks elapsed wall-clock time accurately', () => { expect(secondsRemaining(10_000, 1_001)).toBe(9); expect(secondsRemaining(10_000, 10_000)).toBe(0); expect(secondsRemaining(10_000, 12_000)).toBe(0); }); });
+describe('session totals', () => { it('aggregates local daily and weekly duration and completions', () => { const now = new Date(2025, 4, 14, 12); const records = [{ date: new Date(2025, 4, 14, 9).toISOString(), seconds: 300, done: true }, { date: new Date(2025, 4, 13, 9).toISOString(), seconds: 600, done: false }]; expect(sessionTotals(records, now)).toEqual({ dailySeconds: 300, weeklySeconds: 900, completed: 1 }); }); });
