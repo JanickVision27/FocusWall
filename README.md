@@ -1,64 +1,64 @@
 # FocusWall
 
-**Pause. Breathe. Focus.** A quiet, local-first focus space built with React, TypeScript and Vite. No account, trackers, advertisements, backend, or external media requests are required.
+**Pause. Breathe. Focus.** A private, calm reset and focus space built with React, TypeScript and Vite. It is a personal support tool, not medical treatment or a substitute for professional care.
 
-## Features
+## Modes and features
 
-- Focus, Breathe, and Workplace setup modes
-- Nine selectable scenes, including a plain ivory wall and gently animated CSS nature-inspired scenes (forest, ocean, rain and mountain)
-- Timestamp-based countdown with start, pause, resume, reset, fullscreen, and end controls
-- Optional timer visibility and configurable timer placement (top, left side, or right side), guided breathing animation, duration presets, and custom minutes
-- Independent ambient sound selector, mute and volume controls. Browser-generated soft noise avoids remote audio dependencies
-- Local preferences and session history, daily totals, history deletion and clear-with-confirmation
-- Responsive layout, keyboard-operable native controls, descriptive labels, reduced-motion styling
+- **Quick Reset:** one-click 5-minute default (customizable 1/3/5/10 min); Warm linen and silence defaults; five proportional Pause, Breathe, Observe, Redirect and Return stages; rotating, non-judgmental support messages; completion offers Focus, Another Reset, or Home.
+- **Pre-Work Reset:** a 3-minute guided arrival, optional task, and selected follow-up focus duration. Focus starts only when requested.
+- **Deep Focus:** 15/25/30/45/60-minute and custom duration choices, task label, pause/resume/reset/end, timer placement and visibility, fullscreen, keyboard shortcuts, and tab-resilient timestamp countdown.
+- **Breathe & Relax:** no-task breathing sessions with configurable inhale/exhale pacing, optional support messages, wall, time and sound.
+- **Workplace:** a neutral, silent-by-default 1/3/5-minute reset, plain wall and optional breathing.
+- **Nine CSS scenes:** plain ivory, warm linen, soft plaster, still stone, blue hour, forest, ocean, rain, and mountain. Static CSS only; video wallpapers are intentionally postponed.
+- **Ambient sound:** silence, synthesized gentle rain/ocean-like texture, brown/pink noise, and wind-like noise. Web Audio starts after session interaction, supports volume/mute/play/pause, pause with the session, fades in/out, and is stopped on exit. These are synthetic sounds, not field recordings.
+- **Session history:** focus and reset time are separate; records include date, planned/actual duration, result, scene and optional task. History can be filtered, deleted, cleared, or disabled. Previous FocusWall history is migrated locally where possible.
+- **Preferences:** durations, wallpaper, audio, volume, breath pacing, message support/custom messages, timer, reduced motion, completion chime, and optional history. Preferences stay in browser LocalStorage.
+- Warm ivory and sage visual system, keyboard operation, responsive layouts, reduced motion, and local-only privacy.
 
-## Stack and architecture
-
-React 18, TypeScript, Vite, CSS, LocalStorage, Web Audio API, and Fullscreen API. `src/App.tsx` contains the application composition and state; `src/utils.ts` isolates time and session calculations. `public/` is the home for locally licensed media when introduced. The app has no backend dependency; a future API/storage adapter can be introduced without changing its static deployment model.
-
-## Structure
+## Project structure
 
 ```text
-focuswall/
-├── public/                 # locally licensed static assets (none required currently)
-├── src/
-│   ├── App.tsx             # setup, session, history and preferences
-│   ├── main.tsx            # React entry point
-│   ├── styles.css          # design system and responsive styles
-│   ├── utils.ts            # reusable timestamp and session calculations
-│   └── utils.test.ts       # automated calculation tests
-├── index.html
-├── vite.config.ts
-└── package.json
+src/
+├── App.tsx                 # homepage, session flows, settings and history
+├── audio.ts                # Web Audio ambience with fade and lifecycle
+├── data/messages.ts        # supportive message categories
+├── protocol.ts             # reset protocols and proportional stage timing
+├── storage.ts              # safe defaults, local persistence and legacy migration
+├── types.ts                # settings, modes, stages and history types
+├── utils.ts                # existing reusable timer/stat calculations
+├── utils.test.ts           # timer and session calculations
+├── v2.test.ts              # stage timing, message library and storage tests
+├── main.tsx
+└── styles.css
 ```
 
-## Run locally
+React 18, TypeScript, Vite, CSS, LocalStorage, Web Audio API and Fullscreen API. No backend, account, tracking, advertising, AI calls, paid services, or external media requests are needed.
+
+## Run and test
 
 Requirements: Node.js 18+ and npm.
 
 ```sh
 npm install
 npm run dev
-```
-
-Open the local URL shown by Vite. Production output and verification:
-
-```sh
 npm test
 npm run build
 npm run preview
 ```
 
-The static `dist/` directory can be deployed on Vercel, Netlify, Cloudflare Pages, or any static host. Build command: `npm run build`; output directory: `dist`. No public deployment is performed by this project.
+Static deployment: run `npm run build`, then publish `dist/` to Vercel, Netlify, Cloudflare Pages, or another static host. No deployment is performed by this project.
 
-## Media management and credits
+## Keyboard shortcuts
 
-The current scenes use CSS gradients, grain, and layered shapes as intentional fallback artwork. There are no remote video URLs, external audio files, or media licensing claims. Audio ambience is synthesized locally through Web Audio with different noise filters and gentle modulation for rain, ocean, forest, wind, river, and fireplace; playback only starts after user selection. The sounds are generated tone/noise textures, not recorded field audio. Real nature video/audio can be added as locally hosted, properly licensed files under `public/`; document the exact source and license in `MEDIA_CREDITS.md` before adding. Current app does not download media at startup.
+- `Space`: pause/resume (when not editing a field or activating a button)
+- `F`: toggle fullscreen
+- `M`: mute/unmute
+- `Escape`: exit fullscreen; otherwise reveal session controls
 
-## Privacy
+## Privacy and media
 
-Preferences and history are stored in browser LocalStorage. Clearing site data clears them. Invalid JSON is handled with defaults. No analytics or account services are included.
+No data leaves the browser. Disable session history or use Settings → Clear all local app data to remove stored FocusWall preferences/history. The nine wallpaper scenes are CSS-rendered. All ambient audio is synthesized locally with Web Audio. There are no video files or remote media requests. Future real nature recordings/videos should be properly licensed, hosted locally, and credited in `MEDIA_CREDITS.md` before use.
 
-## Future extensions
+## Future work
 
-Consider locally licensed video/audio catalogues with fallback handling, richer daily/weekly charts and streaks, uploads, optional sound mixing, PWA support, and API adapters for a future Spring Boot/PostgreSQL service. Those are intentionally not bundled in this lightweight initial build.
+Local licensed nature video/audio, more accessible breathing customization, optional export/import, richer but non-pressuring summaries, and offline/PWA support may be considered later. Live video wallpapers are intentionally excluded from this release.
