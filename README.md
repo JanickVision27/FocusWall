@@ -4,8 +4,8 @@
 
 ## Modes and features
 
-- **Quick Reset:** one-click 5-minute default (customizable 1/3/5/10 min); Warm linen and silence defaults; five proportional Pause, Breathe, Observe, Redirect and Return stages; rotating, non-judgmental support messages; completion offers Focus, Another Reset, or Home.
-- **Pre-Work Reset:** a 3-minute guided arrival, optional task, and selected follow-up focus duration. Focus starts only when requested.
+- **Quick Reset:** opens a simple setup with 1/3/5/10/15/20-minute and custom durations plus the wallpaper grid; defaults to 5 minutes, Warm linen, and silence. Follows five proportional Pause, Breathe, Observe, Redirect and Return stages with rotating, non-judgmental support messages.
+- **Pre-Work Reset:** choose a 1–20-minute or custom reset, view, optional task, and follow-up focus duration before beginning. Focus starts only when requested.
 - **Deep Focus:** 15/25/30/45/60-minute and custom duration choices, task label, pause/resume/reset/end, timer placement and visibility, fullscreen, keyboard shortcuts, and tab-resilient timestamp countdown.
 - **Breathe & Relax:** no-task breathing sessions with configurable inhale/exhale pacing, optional support messages, wall, time and sound.
 - **Workplace:** a neutral, silent-by-default 1/3/5-minute reset, plain wall and optional breathing.

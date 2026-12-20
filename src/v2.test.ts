@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { messages } from './data/messages';
+import { pickMessage } from './data/messageEngine';
 import { stageAt } from './protocol';
 import { defaults, readLocal, readPreferences, writeLocal } from './storage';
 
@@ -9,6 +10,10 @@ describe('reset protocol',()=>{
  });
  it('scales stage boundaries proportionally for a custom duration',()=>{
   expect([0,18,72,126,162].map(s=>stageAt('quick',s,180).stage)).toEqual(['Pause','Breathe','Observe','Redirect','Return']);
+ });
+ it('selects an unseen message from the current stage category when possible',()=>{
+  const first=pickMessage('Pause',[],[],()=>0);const next=pickMessage('Pause',[first],[],()=>0);
+  expect(first).not.toBe(next);expect(messages.acknowledge).toContain(first);expect(messages.acknowledge).toContain(next);
  });
  it('provides a large non-empty library of supportive copy',()=>{
   const all=Object.values(messages).flat();expect(all.length).toBeGreaterThanOrEqual(60);expect(new Set(all).size).toBe(all.length);

@@ -13,3 +13,5 @@
 .breath-orb.breathing{animation:slow-breath calc(var(--inhale) + var(--exhale)) ease-in-out infinite}.focus-screen .nature-forest,.focus-screen .nature-ocean,.focus-screen .nature-rain,.focus-screen .nature-mountain{animation:none}.custom-message-setting{display:flex!important;flex-direction:column;align-items:stretch!important;gap:7px}.custom-message-setting textarea{resize:vertical;width:100%;border:1px solid #e4e3db;border-radius:7px;background:#fff;padding:8px;font:10px/1.5 system-ui;color:#626b61}
 
 .breath-orb.paused-breath{animation-play-state:paused}
+
+.support-message{max-width:min(480px,84vw);min-height:3em;line-height:1.5;display:flex;align-items:center;justify-content:center;text-wrap:balance;padding:0 8px;overflow-wrap:anywhere}.quick-preset-row{flex-wrap:wrap}.scene-tile:focus-visible{outline:2px solid #819983;outline-offset:3px;border-radius:8px}
